@@ -1,0 +1,94 @@
+/* Page "Programmer un spectacle" — jetons de marque de styles.css uniquement. */
+
+main section {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 60px 4vw;
+}
+
+.programmer_intro {
+    padding-top: 90px;
+}
+
+.programmer_spectacles {
+    background-color: var(--bone-deep);
+}
+
+.programmer_grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 520px));
+    justify-content: center;
+    gap: 40px;
+}
+
+.programmer_card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px;
+    border-radius: 20px;
+    border-top: 4px solid var(--rose);
+    background-color: var(--cream-card);
+    box-shadow: 0 4px 8px var(--shadow);
+}
+
+.programmer_card:nth-child(2) {
+    border-top-color: var(--ochre);
+}
+
+.programmer_card .img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.programmer_card p {
+    font-size: 18px;
+}
+
+.programmer_link {
+    margin-top: auto;
+    font-weight: 700;
+}
+
+.programmer_contact {
+    text-align: center;
+}
+
+.programmer_coords {
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+.programmer_btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: 700;
+    color: var(--cream-card);
+    background-color: var(--rose-deep);
+    box-shadow: 0 4px 8px var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.programmer_btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px var(--shadow-strong);
+}
+
+@media (max-width: 1400px) {
+    .programmer_grid {
+        gap: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .programmer_grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .programmer_intro {
+        padding-top: 30px;
+    }
+}

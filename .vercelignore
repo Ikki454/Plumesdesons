@@ -1,0 +1,10 @@
+# Fichiers du dépôt qui ne doivent pas être servis par le site public.
+CLAUDE.md
+PROPOSITION-*.md
+studio
+affiche-duvet-sonore
+Claude outputs
+tools
+.claude
+vendor/three/entry.js
+vendor/three/README.md

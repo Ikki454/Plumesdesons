@@ -1,3 +1,5 @@
+import {validLink} from './validLink'
+
 export default {
   name: 'event',
   title: 'Représentation à venir',
@@ -23,6 +25,22 @@ export default {
       validation: (Rule) => Rule.required(),
     },
     {
+      name: 'date',
+      title: 'Date et heure exactes',
+      type: 'datetime',
+      description:
+        'Facultatif mais conseillé : la représentation disparaît alors toute seule du site le lendemain, et Google peut la montrer si elle est ouverte au public. Le texte « Jour et mois » reste celui affiché.',
+      options: {dateFormat: 'DD/MM/YYYY', timeFormat: 'HH:mm', timeStep: 15},
+    },
+    {
+      name: 'ouvertAuPublic',
+      title: 'Ouverte au public',
+      type: 'boolean',
+      initialValue: false,
+      description:
+        'Cocher seulement si tout le monde peut venir (pas une séance réservée à un RPE ou une crèche). Sert aux résultats « événements » de Google.',
+    },
+    {
       name: 'lieu',
       title: 'Lieu',
       type: 'string',
@@ -38,6 +56,8 @@ export default {
       title: 'Page du spectacle liée',
       type: 'string',
       description: 'Nom du fichier .html vers lequel pointe le bouton "voir details" (ex : "oemm.html").',
+      // Le site n'accepte que ces formes (voir safeHref dans script.js).
+      validation: (Rule) => Rule.custom(validLink),
     },
     {
       name: 'order',

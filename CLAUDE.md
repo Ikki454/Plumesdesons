@@ -7,7 +7,13 @@ Chaplin) qui crée des spectacles musicaux et sensoriels pour le très jeune pub
 ## Stack technique
 
 - HTML / CSS / JS **vanilla**, aucun framework, aucun build step, aucune dépendance
-  npm. Ne pas introduire de framework, bundler ou build tool sans demande explicite.
+  npm côté site. Ne pas introduire de framework, bundler ou build tool sans
+  demande explicite.
+- Seule exception : **three.js 0.187.0**, hébergé dans le site sous forme d'un
+  bundle réduit déjà construit (`vendor/three/`, voir son `README.md`). Il est
+  importé uniquement via `js/three.js` et chargé par `js/enhance3d.js` seulement
+  si le navigateur a WebGL. Pas de CDN.
+- **WordPress a été envisagé puis écarté** (novembre 2026) : on garde Sanity.
 - Polices chargées via Google Fonts (`<link>` dans le `<head>` de chaque page).
 - Le contenu (créations, événements) vit dans **Sanity** (voir la section dédiée
   plus bas) ; `data.json` reste comme filet de secours et n'a plus de rôle
@@ -18,15 +24,25 @@ Chaplin) qui crée des spectacles musicaux et sensoriels pour le très jeune pub
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` / `index.css` | Page d'accueil (héros, bio, à propos, créations, actualité, événements) |
+| `index.html` / `index.css` | Page d'accueil (héros, « Nous découvrir », créations, actualité, événements). Contient une copie statique des créations (pour les robots) que `script.js` remplace. |
 | `styles.css` | Styles partagés par toutes les pages : header, footer, typographie de base, boutons, `.img`, variables de marque (`:root`) |
 | `nrl.html` / `nrl.css` | Page du spectacle "Noël au rythme des lutins" |
 | `oemm.html` / `oemm.css` | Page du spectacle "Où est ma main" |
-| `script.js` | Charge le contenu depuis **Sanity** (voir plus bas) et génère `.grid_container` (créations) et `.future_events_container` (événements). Retombe sur `data.json` tant que Sanity n'est pas configuré. |
+| `programmer.html` / `programmer.css` | Page « Programmer un spectacle » pour les RPE, structures petite enfance, écoles. Texte à compléter avec Nathalie & Nathalie (durée, jauge, technique, zone, tarifs : voir le commentaire en tête de `<main>`). |
+| `js/enhance3d.js` | Chargeur de la 3D : teste WebGL, puis importe `hero-scene.js` (sauf mouvement réduit) et `carousel3d.js` |
+| `js/hero-scene.js` | Fond animé three.js du héros (plumes qui tombent, anneaux sonores, duvet ; le pointeur et le clic les font réagir) |
+| `js/carousel3d.js` | Carrousels 3D des sections « Nous découvrir », « Nos représentations musicales » et « Représentations à venir » |
+| `js/feather.js` | Plume procédurale, couleurs de marque lues dans `:root`, aléa reproductible |
+| `js/three.js` | Seul point d'import de three.js (`vendor/three/three-0.187.0.min.js`) |
+| `vercel.json` | En-têtes de sécurité (CSP stricte, nosniff, etc.), redirection `/index.html` → `/`, cache long de `vendor/` |
+| `.vercelignore` | Fichiers du dépôt non servis par le site (docs, `studio/`, `tools/`…) |
+| `robots.txt` / `sitemap.xml` | SEO : ajouter toute nouvelle page publique au sitemap |
+| `tools/serve.py` | Serveur local avec les en-têtes de `vercel.json` (CSP) et sans cache : `python tools/serve.py` |
+| `script.js` | Charge le contenu depuis **Sanity** (voir plus bas) et génère `.grid_container` (créations) et `.future_events_list` dans `.future_events_container` (événements). Retombe sur `data.json` si Sanity est injoignable. Filtre les liens du CMS (`safeHref`), masque les représentations passées (champ `date`), ajoute les données structurées `Event` (représentations publiques datées), puis prévient les carrousels (`c3d:update`). |
 | `data.json` | Contenu d'origine (créations, événements) — sert de filet de secours à `script.js`, plus la source de vérité une fois Sanity branché. Ne contient plus d'identifiants. |
 | `studio/` | Sanity Studio (schémas `creation` et `event`) — l'espace d'édition du contenu, déployé sur `plumesdesons.sanity.studio` |
 | `PROPOSITION-STOCKAGE-DONNEES.md` | Comparatif des options de stockage envisagées et pourquoi Sanity a été choisi |
-| `images/`, `video/` | Médias du site |
+| `images/`, `video/` | Médias du site (compressés en novembre 2026 ; `og-*.jpg` = images de partage 1200×630, `video/*-poster.jpg` = aperçus des teasers) |
 
 `login.html`, `login.js` et `migrate-to-sanity.mjs` ont été supprimés du
 projet (prototype d'admin non fonctionnel et script de migration à usage
@@ -70,6 +86,34 @@ distinguer visuellement les cartes (événements, statistiques, étiquettes) tou
 en restant dans la même famille chromatique — éviter d'introduire une nouvelle
 couleur hors de cette palette sans raison de marque.
 
+## 3D (three.js) — règles
+
+- Amélioration progressive : tout le contenu reste en HTML. Sans WebGL, en
+  mode économie de données ou si un module échoue, la page reste la version
+  HTML/CSS (image de fond du héros, listes de cartes).
+- Carrousels : une section devient carrousel avec `class="c3d" data-c3d
+  data-c3d-label="…"`, un `<div class="c3d_mount" hidden>` (où la scène est
+  insérée) et des éléments `[data-c3d-slide]` dans un conteneur `.c3d_slides`.
+  Les cartes 3D lisent `data-c3d-image`, `-title`, `-kicker`, `-meta`, `-big`,
+  `-emblem` (`voice` / `strings`), `-accent` (`rose` / `ochre` / `moss`),
+  `-href`. Si `script.js` remplace des diapositives, il envoie `c3d:update`.
+- `prefers-reduced-motion` : pas de fond animé, carrousels sans animation
+  continue. Les scènes se mettent en pause hors écran et onglet masqué.
+- Couleurs : toujours lues dans les jetons `:root` (jamais codées en dur).
+
+## Sécurité et en-têtes
+
+- CSP stricte dans `vercel.json` : `script-src 'self'`, pas de script inline
+  exécutable (le JSON-LD `application/ld+json` est autorisé car non exécuté),
+  pas de CDN de scripts. Toute nouvelle ressource externe (police, image,
+  API) doit être ajoutée à la directive correspondante, puis vérifiée avec
+  `python tools/serve.py`.
+- Liens venant de Sanity : toujours passer par `safeHref()` (script.js) ;
+  le Studio applique la même règle (`studio/schemaTypes/validLink.js`).
+- Sanity doit autoriser l'origine du site dans sanity.io/manage → API → CORS
+  origins (`https://plumesdesons.vercel.app`, sans « credentials »), sinon le
+  site retombe sur `data.json`.
+
 ## Contenu — Sanity CMS
 
 Le contenu (créations, événements) est géré depuis un **Sanity Studio**
@@ -77,7 +121,10 @@ Le contenu (créations, événements) est géré depuis un **Sanity Studio**
 remplace l'ancien système `login.html`/`login.js` (prototype non fonctionnel,
 identifiants en clair — supprimés de `data.json`, fichiers retirés du projet).
 
-- Schémas : `studio/schemaTypes/creation.js` et `event.js`.
+- Schémas : `studio/schemaTypes/creation.js` et `event.js`. Studio en
+  **Sanity v6** (React 19, Node 22.12 ou plus). `event` a deux champs
+  facultatifs : `date` (date réelle, pour masquer les dates passées et le
+  JSON-LD) et `ouvertAuPublic`.
 - Le site (`script.js`) lit le contenu public via l'API CDN de Sanity
   (`https://<projectId>.apicdn.sanity.io/...`), sans authentification requise
   côté site (dataset public en lecture).
@@ -102,7 +149,13 @@ identifiants en clair — supprimés de `data.json`, fichiers retirés du projet
   la présentation (CSS), la structure technique ou le comportement — jamais sur
   le fond, sauf instruction claire.
 - Garder les noms de classes/ids existants intacts : `script.js` s'appuie sur
-  `.grid_container`, `.future_events_container`, `.event` + index, etc.
+  `.grid_container`, `.future_events_container`, `.future_events_list`,
+  `.event` + index, etc. ; `js/carousel3d.js` sur `[data-c3d]`, `.c3d_mount`,
+  `[data-c3d-slide]`, `.c3d_slides`.
+- Un seul `<h1>` par page ; chaque page publique a title, description,
+  canonical (adresse `https://plumesdesons.vercel.app/...`) et Open Graph.
+- Images : compresser avant ajout (côté max ~1600 px), `alt` descriptif,
+  `width`/`height` au bon ratio.
 - Respecter les deux points de rupture responsive déjà en place : `1400px` et
   `768px`.
 - `login.html`/`login.js` ont été retirés du projet (voir section Sanity CMS

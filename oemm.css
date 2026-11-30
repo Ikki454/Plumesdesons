@@ -79,3 +79,8 @@ section {
         gap: 8px;
     }
 }
+
+/* Sous-titre : niveau h2 pour la structure, taille d'un h3 pour l'aspect. */
+h2.subtitle {
+    font-size: clamp(1.35rem, 0.95rem + 1.8vw, 2.5em);
+}

@@ -1,3 +1,5 @@
+import {validLink} from './validLink'
+
 export default {
   name: 'creation',
   title: 'Création (spectacle)',
@@ -44,6 +46,8 @@ export default {
       type: 'string',
       description:
         'Nom du fichier .html de la page dédiée (ex : "oemm.html"). Laisser vide ou mettre "#noscreations" si la page n\'existe pas encore.',
+      // Le site n'accepte que ces formes (voir safeHref dans script.js).
+      validation: (Rule) => Rule.custom(validLink),
     },
     {
       name: 'order',

@@ -15,11 +15,29 @@
     inset: 0;
     background: radial-gradient(65% 62% at 50% 52%, rgba(247, 241, 228, 0.86) 0%, rgba(247, 241, 228, 0.5) 60%, rgba(247, 241, 228, 0) 82%);
     pointer-events: none;
+    z-index: 1;
+}
+
+/* Fond animé three.js (js/hero-scene.js) : fondu par-dessus l'image de fond,
+   qui reste visible si WebGL est absent ou si le mouvement est réduit. */
+.hero_canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.4s ease;
+}
+
+.hero_canvas.ready {
+    opacity: 1;
 }
 
 .section_accueil div{
     position: relative;
-    z-index: 1;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -101,6 +119,7 @@
 
 .grid_section {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
 }
@@ -195,12 +214,22 @@
     gap: 15px;
 }
 
-.future_events button {
+.future_events .event_btn {
+    display: inline-block;
+    flex-shrink: 0;
     padding: 15px;
     border-radius: 30px;
     font-size: 18px;
     font-weight: bold;
+    color: var(--cream-card);
+    background-color: var(--rose);
     box-shadow: 0 4px 8px var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.future_events .event_btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px var(--shadow-strong);
 }
 
 .f_e_info {
@@ -213,8 +242,8 @@
     background-color: var(--rose-tint);
 }
 
-.event1 button,
-.event4 button {
+.event1 .event_btn,
+.event4 .event_btn {
     background-color: var(--rose-deep);
 }
 
@@ -223,8 +252,8 @@
     background-color: var(--ochre-tint);
 }
 
-.event2 button,
-.event5 button {
+.event2 .event_btn,
+.event5 .event_btn {
     background-color: var(--ochre-deep);
 }
 
@@ -233,8 +262,8 @@
     background-color: var(--moss-tint);
 }
 
-.event3 button,
-.event6 button {
+.event3 .event_btn,
+.event6 .event_btn {
     background-color: var(--moss-deep);
 }
 
@@ -317,5 +346,205 @@
 
     .f_e_info {
         flex-wrap: wrap;
+    }
+}
+
+/* ---- Titres de section passés de h1 à h2 (un seul h1 par page) ---- */
+.section_title h2 {
+    text-align: center;
+}
+
+/* ---- Nous découvrir : diapositives (liste simple sans 3D) ---- */
+.section_bio {
+    flex-direction: column;
+    align-items: center;
+}
+
+.about_carousel {
+    width: 100%;
+}
+
+.about_slides {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 60px;
+    margin-top: 30px;
+}
+
+.about_slide {
+    max-width: 1200px;
+    padding: 0 4vw;
+}
+
+.about_slide .display_p_text {
+    max-width: 800px;
+}
+
+/* ---- Carrousels 3D (js/carousel3d.js) ---- */
+.c3d_mount[hidden] {
+    display: none;
+}
+
+.c3d_mount {
+    width: 100%;
+}
+
+.c3d_stage {
+    position: relative;
+    width: min(1100px, 94vw);
+    aspect-ratio: 2 / 1;
+    margin: 24px auto 0;
+    border-radius: 20px;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.c3d_stage.dragging {
+    cursor: grabbing;
+}
+
+.c3d_stage.over-card {
+    cursor: pointer;
+}
+
+.c3d_stage:focus-visible {
+    outline: 2px solid var(--rose-deep);
+    outline-offset: 6px;
+}
+
+.c3d_stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.c3d_stage.ready canvas {
+    opacity: 1;
+}
+
+.c3d_controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 6px 0 26px;
+}
+
+.c3d_controls .c3d_btn {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid rgba(46, 40, 34, 0.25);
+    border-radius: 50%;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--ink);
+    background-color: var(--cream-card);
+    box-shadow: 0 4px 8px var(--shadow);
+}
+
+.c3d_controls .c3d_btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+    transform: none;
+    box-shadow: none;
+}
+
+.c3d_controls .c3d_status {
+    min-width: 4.5em;
+    padding: 0;
+    font-size: 15px;
+    letter-spacing: 0.14em;
+    text-align: center;
+}
+
+.future_events_list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+}
+
+/* En mode 3D : seule la diapositive active reste visible, sous la scène.
+   Toutes sont empilées dans la même case de grille, pour que la hauteur ne
+   change pas d'une diapositive à l'autre (pas de saut de la page). */
+.c3d.is-3d .c3d_slides {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-items: start;
+}
+
+.c3d.is-3d .c3d_slides > [data-c3d-slide] {
+    grid-area: 1 / 1;
+}
+
+.c3d.is-3d [data-c3d-slide]:not(.is-active) {
+    visibility: hidden;
+}
+
+.c3d.is-3d [data-c3d-slide].is-active {
+    animation: c3d-in 0.45s ease both;
+}
+
+.c3d.is-3d [data-c3d-hide] {
+    display: none;
+}
+
+.c3d.is-3d .about_slides {
+    margin-top: 0;
+}
+
+.c3d.is-3d .about_slide .display_p_text {
+    align-items: center;
+    text-align: center;
+}
+
+.c3d.is-3d .grid_container {
+    width: auto;
+    height: auto;
+    margin-top: 0;
+}
+
+.c3d.is-3d .grid_cell {
+    width: min(620px, 90vw);
+    height: auto;
+    padding: 20px 0;
+}
+
+.c3d.is-3d .grid_cell:hover {
+    transform: none;
+}
+
+.c3d.is-3d .grid_cell img {
+    display: none;
+}
+
+@keyframes c3d-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .c3d.is-3d [data-c3d-slide].is-active {
+        animation: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .c3d_stage {
+        aspect-ratio: 4 / 5;
+    }
+
+    .about_slides {
+        gap: 40px;
     }
 }

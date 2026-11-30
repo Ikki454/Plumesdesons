@@ -3,12 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Où est ma main</title>
+    <title>Où est ma main ? Spectacle musical et sensoriel | Plumes de Sons</title>
+    <meta name="description" content="Le périple de Monsieur Pouce, à la recherche des autres doigts de la main : spectacle musical et sensoriel pour les 0-6 ans, avec la Langue des Signes Française.">
+    <link rel="canonical" href="https://plumesdesons.vercel.app/oemm.html">
+    <meta name="theme-color" content="#F7F1E4">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Plumes de Sons">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:url" content="https://plumesdesons.vercel.app/oemm.html">
+    <meta property="og:title" content="Où est ma main ? Spectacle musical et sensoriel | Plumes de Sons">
+    <meta property="og:description" content="Le périple de Monsieur Pouce, à la recherche des autres doigts de la main : spectacle musical et sensoriel pour les 0-6 ans, avec la Langue des Signes Française.">
+    <meta property="og:image" content="https://plumesdesons.vercel.app/images/og-oemm.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Les deux musiciennes, bras levés, pendant le spectacle">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="oemm.css">
 
     <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="apple-touch-icon" href="images/logo.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,21 +34,19 @@
     <header>
         <div class="header_content">
             <div>
-                <a href="index.html"> <img src="images/logo.png" alt="logo_plumesdeSons" class="logo"> </a>
+                <a href="./"> <img src="images/logo.png" alt="Les Plumes de Sons — accueil" class="logo" width="60" height="60"> </a>
             </div>
-            <nav class="nav_links">
-                <a href="index.html">Accueil</a>
-                <a href="index.html#contact">Contact</a>
+            <nav class="nav_links" aria-label="Navigation principale">
+                <a href="./">Accueil</a>
+                <a href="programmer.html">Programmer</a>
+                <a href="./#contact">Contact</a>
             </nav>
-            <!--<button class="login_btn">
-                <a href="login.html">se connecter</a>
-            </button>-->
         </div>
     </header>
     <main>
         <section class="section_title">
             <h1> Où est ma main ? </h1>
-            <h3> Le periple de Mr pouce </h3>
+            <h2 class="subtitle"> Le periple de Mr pouce </h2>
             <p>
                 « Où est ma main ? » est un spectacle musical et sensoriel imaginé et créé de toutes pièces par 
                 Les Plumes de Sons pour les enfants de 0 à 6 ans. <br>Monsieur Pouce est bien embêté,
@@ -48,7 +62,7 @@
             </p>
             <div class="past_event_container">
                 <div class="display_img_text">
-                    <img src="images/ou_est_ma_main/mr_pouce.jpg" alt="img de Mr.Pouce" class="img" width="400" height="400">
+                    <img src="images/ou_est_ma_main/mr_pouce.jpg" alt="Monsieur Pouce : un pouce levé sur le manche d'une guitare, dans les feuilles d'automne" class="img" width="400" height="366" loading="lazy">
                     <div>
                         <p> Les Plumes de Sons vous invitent à suivre 
                             le périple de Mr Pouce : à la recherche de 
@@ -65,9 +79,9 @@
                     <div>
                         <p> Teaser - Ou est ma main - Plumes de sons </p>
                     </div>
-                    <video src="video/TEASERoemm.mp4" controls alt="teaser" width="800" height="450" class="video">
+                    <video src="video/TEASERoemm.mp4" controls preload="none" playsinline poster="video/TEASERoemm-poster.jpg" width="800" height="450" class="video" aria-label="Teaser du spectacle Où est ma main"></video>
                 </div>
-                <img src="images/ou_est_ma_main/affiche.jpg" alt="img de Mr.Pouce" class="img" width="700" height="700">
+                <img src="images/ou_est_ma_main/affiche.jpg" alt="Affiche du spectacle « Où est ma main ? », spectacle musical pour les tout-petits de 0 à 6 ans" class="img" width="700" height="990" loading="lazy">
         </section>
     </main>
     <footer>
@@ -77,16 +91,16 @@
                 <p> Nathalie Chameau & Nathalie Chaplin</p>
             </div>
             <div>
-                <a href="https://www.facebook.com/profile.php?id=61569506042350" target="_blank"> 
-                    <img src="images/logo_facebook.png" alt="logo facebook" width="40" height="40"> 
+                <a href="https://www.facebook.com/profile.php?id=61569506042350" target="_blank" rel="noopener"> 
+                    <img src="images/logo_facebook.png" alt="Facebook des Plumes de Sons" width="40" height="40"> 
                 </a>
-                <a href="https://www.youtube.com/channel/UCKi2OFA6XDp8v2x4EJI0Kvg" target="_blank"> 
-                    <img src="images/logo_youtube.png" alt="logo youtube" width="40" height="40"> 
+                <a href="https://www.youtube.com/channel/UCKi2OFA6XDp8v2x4EJI0Kvg" target="_blank" rel="noopener"> 
+                    <img src="images/logo_youtube.png" alt="Chaîne YouTube des Plumes de Sons" width="40" height="40"> 
                 </a>
             </div>
             <div class="footer_contact">
                 <h3> Contactez-nous </h3>
-                <p> plumesdeson@outlook.fr <br> 06 79 42 95 36 <br> 06 04 02 97 96</p>
+                <p> <a href="mailto:plumesdeson@outlook.fr">plumesdeson@outlook.fr</a> <br> 06 79 42 95 36 <br> 06 04 02 97 96</p>
             </div>
         </div>
         <div class="copyright">

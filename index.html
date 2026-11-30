@@ -3,39 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plumes de Sons</title>
+    <title>Spectacles musicaux pour tout-petits | Plumes de Sons</title>
+    <meta name="description" content="Nathalie Chameau et Nathalie Chaplin créent des spectacles musicaux et sensoriels pour la petite enfance (0-3 ans), avec la Langue des Signes Française.">
+    <link rel="canonical" href="https://plumesdesons.vercel.app/">
+    <meta name="theme-color" content="#F7F1E4">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Plumes de Sons">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:url" content="https://plumesdesons.vercel.app/">
+    <meta property="og:title" content="Plumes de Sons — spectacles musicaux pour tout-petits">
+    <meta property="og:description" content="Doux voyage musical pour petites oreilles : chansons originales, comptines revisitées et Langue des Signes Française.">
+    <meta property="og:image" content="https://plumesdesons.vercel.app/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Les deux musiciennes des Plumes de Sons sur scène">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="apple-touch-icon" href="images/logo.png">
 
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="index.css">
-    <script type="module" src="script.js" defer></script>
-
-    <link rel="icon" type="image/png" href="images/logo.png">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="js/enhance3d.js"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://plumesdesons.vercel.app/#site",
+                "url": "https://plumesdesons.vercel.app/",
+                "name": "Plumes de Sons",
+                "alternateName": "Les Plumes de Sons",
+                "inLanguage": "fr-FR",
+                "publisher": { "@id": "https://plumesdesons.vercel.app/#duo" }
+            },
+            {
+                "@type": "PerformingGroup",
+                "@id": "https://plumesdesons.vercel.app/#duo",
+                "name": "Les Plumes de Sons",
+                "alternateName": "Plumes de Sons",
+                "url": "https://plumesdesons.vercel.app/",
+                "logo": "https://plumesdesons.vercel.app/images/logo.png",
+                "image": "https://plumesdesons.vercel.app/images/og-image.jpg",
+                "description": "Spectacles musicaux et sensoriels imaginés et créés de toutes pièces par Les Plumes de Sons.",
+                "email": "plumesdeson@outlook.fr",
+                "member": [
+                    { "@type": "Person", "name": "Nathalie Chameau" },
+                    { "@type": "Person", "name": "Nathalie Chaplin" }
+                ],
+                "sameAs": [
+                    "https://www.facebook.com/profile.php?id=61569506042350",
+                    "https://www.youtube.com/channel/UCKi2OFA6XDp8v2x4EJI0Kvg"
+                ]
+            }
+        ]
+    }
+    </script>
 </head>
 <body>
     <header>
         <div class="header_content">
             <div>
-                <a href="index.html"> <img src="images/logo.png" alt="logo_plumesdeSons" class="logo"> </a>
+                <a href="./"> <img src="images/logo.png" alt="Les Plumes de Sons — accueil" class="logo" width="60" height="60"> </a>
             </div>
-            <nav class="nav_links">
+            <nav class="nav_links" aria-label="Navigation principale">
                 <a href="#bio">Accueil</a>
                 <a href="#a_propos">Nous découvrir</a>
                 <a href="#noscreations"> Nos créations</a>
                 <a href="#actualite">Actualité</a>
                 <a href="#representation_a_venir">Représentations</a>
+                <a href="programmer.html">Programmer</a>
                 <a href="#contact">Contact</a>
             </nav>
-            <!--<button class="login_btn">
-                <a href="login.html">se connecter</a>
-            </button>-->
         </div>
     </header>
     <main>
         <section class="section_accueil" id="bio">
+            <!-- Fond animé three.js (js/hero-scene.js) ; l'image de fond CSS reste en repli. -->
+            <canvas class="hero_canvas" aria-hidden="true"></canvas>
             <div class="section_title">
                 <h1>Plumes de Sons</h1>
                 <div>
@@ -52,63 +105,119 @@
                 </div>
             </div>
         </section>
+
+        <!-- Nous découvrir / À propos de nous : carrousel 3D (js/carousel3d.js).
+             Sans JavaScript ou sans WebGL, les diapositives s'affichent les unes sous les autres. -->
         <section class="section_bio section" id="a_propos">
-            <div class="display_img_text">
-                <img src="images/photo_acceuil.jpg" alt="image accueil" class="img" width="700" height="700">
-                <div class="display_p_text">
-                    <h2> Nath & thalie</h2>
-                    <p> Derrière Les Plumes de Sons se trouvent Nathalie Chameau et Nathalie Chaplin,
-                        deux musiciennes passionnées. Elles interviennent depuis de nombreuses années en milieu scolaire
-                        et dans le domaine de la petite enfance (0-3 ans). Chacune a un parcours en musiques actuelles
-                        :
-                        Jazz, Rock, Traditionelle... <br><br> Nathalie Chameau a fait de la voix sa spécialité. 
-                        Chanteuse malentendante, elle apporte
-                        également sa pratique de la langue des signes à la création des spectacles. <br><br> Nathalie
-                        Chaplin s'accompagne à la guitare, la mandoline, diverses percussions et autres instruments 
-                        plus insolites comme la scie musicale, la shruti box, la washboard...
-                    </p>
-                </div>
-            </div>
-        </section>
-        <section class="section_a_propos section">
             <div class="section_title">
-                <h1> À propos de nous</h1>
-                <p> Ensemble Nath & Thalie crééent et interprètent des spectacles musicaux avec des chansons originales,
-                    differents instruments et objets détournés. Leurs histoires contées sont accompagnées de la langue
-                    des Signes
-                    grâce à Nathalie Chameau.<br><br>
-                    À travers la chanson, le jeu et les sons, elles éveillent la curiosité et l’imaginaire
-                    des enfants.</p>
+                <h2>Nous découvrir</h2>
             </div>
-            <div class="display_img_text">
-                <img src="images/ou_est_ma_main/OU EST MA MAIN 1.jpg" alt="image accueil" class="img" width="700"
-                    height="700">
-                <div class="display_p_text">
-                    <p> Offrir aux tout-petits
-                        une première rencontre avec la musique, source de découverte, d’émotion et de partage.
-                    </p>
-                    <div class="a-propos_stats">
-                        <div>
-                            <p> 2 </p>
-                            <p>spectacles</p>
+            <div class="c3d about_carousel" data-c3d data-c3d-label="Nous découvrir">
+                <div class="c3d_mount" hidden></div>
+                <div class="about_slides c3d_slides">
+                    <article class="about_slide display_img_text" data-c3d-slide
+                        data-c3d-image="images/photo_acceuil.jpg" data-c3d-accent="rose"
+                        data-c3d-kicker="Nathalie Chameau & Nathalie Chaplin">
+                        <img src="images/photo_acceuil.jpg" alt="Les deux musiciennes sur scène : l'une derrière un tambour jaune garni de petits canards, l'autre à la mandoline" class="img" width="700" height="525" loading="lazy" data-c3d-hide>
+                        <div class="display_p_text">
+                            <h3> Nath & thalie</h3>
+                            <p> Derrière Les Plumes de Sons se trouvent Nathalie Chameau et Nathalie Chaplin,
+                                deux musiciennes passionnées. Elles interviennent depuis de nombreuses années en milieu scolaire
+                                et dans le domaine de la petite enfance (0-3 ans). Chacune a un parcours en musiques actuelles
+                                :
+                                Jazz, Rock, Traditionelle...
+                            </p>
                         </div>
-                        <div>
-                            <p> 4 </p>
-                            <p>années d'experience</p>
+                    </article>
+                    <article class="about_slide" data-c3d-slide data-c3d-emblem="voice" data-c3d-accent="ochre"
+                        data-c3d-kicker="Voix · langue des signes">
+                        <div class="display_p_text">
+                            <h3>Nathalie Chameau</h3>
+                            <p>Nathalie Chameau a fait de la voix sa spécialité.
+                                Chanteuse malentendante, elle apporte
+                                également sa pratique de la langue des signes à la création des spectacles.</p>
                         </div>
-                    </div>
+                    </article>
+                    <article class="about_slide" data-c3d-slide data-c3d-emblem="strings" data-c3d-accent="moss"
+                        data-c3d-kicker="Guitare · mandoline · percussions">
+                        <div class="display_p_text">
+                            <h3>Nathalie Chaplin</h3>
+                            <p>Nathalie Chaplin s'accompagne à la guitare, la mandoline, diverses percussions et autres instruments
+                                plus insolites comme la scie musicale, la shruti box, la washboard...</p>
+                        </div>
+                    </article>
+                    <article class="about_slide display_img_text" data-c3d-slide
+                        data-c3d-image="images/ou_est_ma_main/OU EST MA MAIN 1.jpg" data-c3d-accent="rose"
+                        data-c3d-kicker="2 spectacles · 4 années d'experience">
+                        <img src="images/ou_est_ma_main/OU EST MA MAIN 1.jpg" alt="Représentation devant des tout-petits et leurs accompagnants assis sur des coussins" class="img" width="700" height="341" loading="lazy" data-c3d-hide>
+                        <div class="display_p_text">
+                            <h3> À propos de nous</h3>
+                            <p> Ensemble Nath & Thalie crééent et interprètent des spectacles musicaux avec des chansons originales,
+                                differents instruments et objets détournés. Leurs histoires contées sont accompagnées de la langue
+                                des Signes
+                                grâce à Nathalie Chameau.<br><br>
+                                À travers la chanson, le jeu et les sons, elles éveillent la curiosité et l’imaginaire
+                                des enfants.</p>
+                            <p> Offrir aux tout-petits
+                                une première rencontre avec la musique, source de découverte, d’émotion et de partage.
+                            </p>
+                            <div class="a-propos_stats">
+                                <div>
+                                    <p> 2 </p>
+                                    <p>spectacles</p>
+                                </div>
+                                <div>
+                                    <p> 4 </p>
+                                    <p>années d'experience</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
+
         <section class="section_noscreations section" id="noscreations">
             <div>
                 <div class="section_title">
-                    <div><h1> Nos représentations musicales </h1></div>
+                    <div><h2> Nos représentations musicales </h2></div>
                     <div><p>Spectacles musicaux et sensoriels imaginés et créés de toutes pièces par Les Plumes de Sons.</p></div>
                 </div>
-                <div class="grid_section">
-                    <div class="grid_container">
-                        <!-- Les créations seront générées ici par le script.js -->
+                <div class="grid_section c3d" data-c3d data-c3d-label="Nos créations">
+                    <div class="c3d_mount" hidden></div>
+                    <div class="grid_container c3d_slides">
+                        <!-- Version statique (copie de data.json) pour les robots et les visiteurs sans JavaScript.
+                             script.js la remplace par le contenu de Sanity au chargement. -->
+                        <a href="oemm.html" data-c3d-slide data-c3d-image="images/ou_est_ma_main/OU EST MA MAIN 2.jpg" data-c3d-kicker="2023 · spectacle musical" data-c3d-href="oemm.html" data-c3d-accent="rose">
+                            <div class="grid_cell">
+                                <img src="images/ou_est_ma_main/OU EST MA MAIN 2.jpg" alt="Les deux musiciennes, bras levés, pendant le spectacle « Où est ma main »" width="350" height="275" loading="lazy">
+                                <div class="grid_cell_text">
+                                    <div><h3>Où est ma main</h3></div>
+                                    <div><p>Découvrer le périple de Mr Pouce à la recherche de ses amis, les autres doigts de la main</p></div>
+                                    <div class="grid_cell_date_type"><p>2023</p><div><p>spectacle musical</p></div></div>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="nrl.html" data-c3d-slide data-c3d-image="images/noel lutin/img_cell.jpg" data-c3d-kicker="2025 · spectacle musical" data-c3d-href="nrl.html" data-c3d-accent="ochre">
+                            <div class="grid_cell">
+                                <img src="images/noel lutin/img_cell.jpg" alt="Mandoline, planche à laver et instruments insolites sous une lumière violette" width="350" height="347" loading="lazy">
+                                <div class="grid_cell_text">
+                                    <div><h3>Noël au rythme des lutins</h3></div>
+                                    <div><p>Spectacle musical et sensoriel imaginé et créé de toutes pièces par Les Plumes de Sons</p></div>
+                                    <div class="grid_cell_date_type"><p>2025</p><div><p>spectacle musical</p></div></div>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="#noscreations" data-c3d-slide data-c3d-image="images/nv-spectacle/nv_spectacle.jpg" data-c3d-kicker="2026 · spectacle musical" data-c3d-accent="moss">
+                            <div class="grid_cell">
+                                <img src="images/nv-spectacle/nv_spectacle.jpg" alt="Illustration : un grand arbre dans une prairie fleurie, des notes de musique s'envolent" width="350" height="233" loading="lazy">
+                                <div class="grid_cell_text">
+                                    <div><h3>???</h3></div>
+                                    <div><p>En Création</p></div>
+                                    <div class="grid_cell_date_type"><p>2026</p><div><p>spectacle musical</p></div></div>
+                                </div>
+                            </div>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -119,11 +228,11 @@
                     <h2>Actualité</h2>
                 </div>
                 <div class="display_p_text">
-                    <img src="images/nv-spectacle/nv_spectacle.jpg" alt="image baobabe" class="img" width="700" height="700">
-                    <p> 
+                    <img src="images/nv-spectacle/nv_spectacle.jpg" alt="Illustration : un grand arbre dans une prairie fleurie, des notes de musique s'envolent" class="img" width="700" height="467" loading="lazy">
+                    <p>
                         <br>
-                        C'est la saison de la création ; après nos dernières représentations auprès de notre tout jeune public, 
-                        les plumes de se remontent les manches pour gratter du papier. Au programme, une toute nouvelle histoire. 
+                        C'est la saison de la création ; après nos dernières représentations auprès de notre tout jeune public,
+                        les plumes de se remontent les manches pour gratter du papier. Au programme, une toute nouvelle histoire.
                         Bercée par le vent, une graine globetrotteuse nous emmènera aux quatre coins du monde avant de devenir une magnifique fleur.
                         On retrouvera les éléments de la nature, mêlés de chants du monde, de timbres d'instruments de musique de pays lointains et de rythmes envoûtants.
                         <br>
@@ -132,11 +241,14 @@
                 </div>
             </div>
         </section>
-        <section class="future_events_container section" id="representation_a_venir">
+        <section class="future_events_container section c3d" id="representation_a_venir" data-c3d data-c3d-label="Représentations à venir">
             <div>
                 <h2>Représentations à venir</h2>
             </div>
-            <!-- Les events seront générées ici par la fonction generateFutureEvents -->
+            <div class="c3d_mount" hidden></div>
+            <div class="future_events_list c3d_slides">
+                <!-- Les events seront générées ici par la fonction generateFutureEvents -->
+            </div>
         </section>
     </main>
     <footer>
@@ -146,16 +258,16 @@
                 <p> Nathalie Chameau & Nathalie Chaplin</p>
             </div>
             <div>
-                <a href="https://www.facebook.com/profile.php?id=61569506042350" target="_blank"> 
-                    <img src="images/logo_facebook.png" alt="logo facebook" width="40" height="40"> 
+                <a href="https://www.facebook.com/profile.php?id=61569506042350" target="_blank" rel="noopener">
+                    <img src="images/logo_facebook.png" alt="Facebook des Plumes de Sons" width="40" height="40">
                 </a>
-                <a href="https://www.youtube.com/channel/UCKi2OFA6XDp8v2x4EJI0Kvg" target="_blank"> 
-                    <img src="images/logo_youtube.png" alt="logo youtube" width="40" height="40"> 
+                <a href="https://www.youtube.com/channel/UCKi2OFA6XDp8v2x4EJI0Kvg" target="_blank" rel="noopener">
+                    <img src="images/logo_youtube.png" alt="Chaîne YouTube des Plumes de Sons" width="40" height="40">
                 </a>
             </div>
             <div class="footer_contact">
                 <h3> Contactez-nous </h3>
-                <p> plumesdeson@outlook.fr <br> 06 79 42 95 36 <br> 06 04 02 97 96</p>
+                <p> <a href="mailto:plumesdeson@outlook.fr">plumesdeson@outlook.fr</a> <br> 06 79 42 95 36 <br> 06 04 02 97 96</p>
             </div>
         </div>
         <div class="copyright">
