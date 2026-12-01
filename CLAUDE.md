@@ -26,8 +26,9 @@ Chaplin) qui crée des spectacles musicaux et sensoriels pour le très jeune pub
 |---|---|
 | `index.html` / `index.css` | Page d'accueil (héros, « Nous découvrir », créations, actualité, événements). Contient une copie statique des créations (pour les robots) que `script.js` remplace. |
 | `styles.css` | Styles partagés par toutes les pages : header, footer, typographie de base, boutons, `.img`, variables de marque (`:root`) |
-| `nrl.html` / `nrl.css` | Page du spectacle "Noël au rythme des lutins" |
-| `oemm.html` / `oemm.css` | Page du spectacle "Où est ma main" |
+| `spectacle.css` | Design « Scène » commun aux pages de spectacle : héros photo plein écran sous voile encre (`.show_hero`), histoire à côté d'une photo en arche (`.show_story`), teaser en bandeau sombre (`.show_teaser`, avec le bouton « Voir plus de vidéos » vers la chaîne YouTube), invitation « Programmer un spectacle » (`.show_cta`). Chargé entre `styles.css` et la feuille du spectacle |
+| `nrl.html` / `nrl.css` | Page du spectacle "Noël au rythme des lutins". `nrl.css` ne contient que le propre du spectacle : couleur d'accent (`--accent*`, rose) et cadrages |
+| `oemm.html` / `oemm.css` | Page du spectacle "Où est ma main" (accent ocre, teaser et affiche côte à côte) |
 | `programmer.html` / `programmer.css` | Page « Programmer un spectacle » pour les RPE, structures petite enfance, écoles. Texte à compléter avec Nathalie & Nathalie (durée, jauge, technique, zone, tarifs : voir le commentaire en tête de `<main>`). |
 | `js/enhance3d.js` | Chargeur de la 3D : teste WebGL, puis importe `hero-scene.js` (sauf mouvement réduit) et `carousel3d.js` |
 | `js/hero-scene.js` | Fond animé three.js de l'accueil, **fixé à la fenêtre derrière toute la page** (canvas `.hero_canvas` en tête de `<body>`, `z-index: -1`) : plumes 3D, notes et clefs de sol qui flottent et rebondissent sur les bords de la fenêtre (sous l'en-tête), anneaux sonores, duvet ; le pointeur les pousse partout, le clic seulement sur le fond nu (pas sur un texte, une image, une carte, un lien, un bouton ni la scène d'un carrousel ; une bande voilée compte comme fond). Prêt : classe `fond-3d` sur `<html>`, qui efface l'image du héros et voile la bande « Actualité ». Sans le fichier des modèles : plumes dessinées de `feather.js`, sans notes |

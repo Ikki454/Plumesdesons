@@ -21,6 +21,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="spectacle.css">
     <link rel="stylesheet" href="nrl.css">
 
     <link rel="icon" type="image/png" href="images/logo.png">
@@ -44,38 +45,36 @@
         </div>
     </header>
     <main>
-        <section>
-            <h1> Noël au rythme des lutins </h1>
-            <p>
-                Dans leur petit chalet au cœur de la forêt blanche, les lutins s’activent : tic-tac, tic-tac... l’horloge tourne, 
-                la grande tournée du Père Noël approche ! Le bruit du marteau, la scie qui chante et les 
-                clochettes qui tintent, tout le monde s’affaire joyeusement à fabriquer les derniers jouets.<br><br> 
-                À travers les cinq sens et les couleurs de l’hiver, les enfants découvrent l’univers magique de l’atelier : 
-                l’odeur du chocolat chaud et de la cannelle.
-                <br><br> Les chansons et les sons rythment la préparation, mêlant musique et gestes. Un spectacle plein de douceur 
-                et d’énergie, où chaque note réchauffe le cœur et où la magie
-                résonne dans chaque petit bruit... jusque dans le rire des lutins.<br><br>
-                Ce spectacle est également accessible à un public de malentendants grâce à l’utilisation de la Langue des Signes 
-                Française pour la narration.
-            </p>
-            <div class="past_event_container">
-                <div class="display_img_text">
-                    <img src="images/noel%20lutin/img_lutin.jpg" alt="Gros plan sur des instruments et objets sonores sous une lumière rose et violette" class="img" width="400" height="533" loading="lazy">
-                    <div>
-                        <p> Suivez les Plumes de Sons dans leur atelier magique où se préparent les jouets en musique
-                            pour la grande tournée du Père Noël.
-                        </p>
-                    </div>
-                </div>
+        <section class="show_hero">
+            <img src="images/noel%20lutin/img_cell.jpg" alt="Mandoline, planche à laver et instruments insolites sous une lumière violette" class="show_hero_bg" fetchpriority="high" width="1200" height="1190">
+            <div class="show_hero_text">
+                <p class="show_kicker">2025 · spectacle musical</p>
+                <h1>Noël au rythme des lutins</h1>
+                <p class="show_pitch">Suivez les Plumes de Sons dans leur atelier magique où se préparent les jouets en musique pour la grande tournée du Père Noël.</p>
+                <a class="show_btn show_btn--play" href="#teaser">Voir une vidéo</a>
             </div>
         </section>
-        <section>
-            <div class="section_title">
-                <div>
-                    <p> Teaser - Noël au rythme des lutins - Plumes de sons</p>
-                </div>
+        <section class="show_story">
+            <div class="show_story_media">
+                <img src="images/noel%20lutin/img_lutin.jpg" alt="Gros plan sur des instruments et objets sonores sous une lumière rose et violette" width="1200" height="1600" loading="lazy">
+            </div>
+            <div class="show_story_text">
+                <p class="show_lead">Dans leur petit chalet au cœur de la forêt blanche, les lutins s’activent : tic-tac, tic-tac... l’horloge tourne, la grande tournée du Père Noël approche ! Le bruit du marteau, la scie qui chante et les clochettes qui tintent, tout le monde s’affaire joyeusement à fabriquer les derniers jouets.</p>
+                <p>À travers les cinq sens et les couleurs de l’hiver, les enfants découvrent l’univers magique de l’atelier : l’odeur du chocolat chaud et de la cannelle.</p>
+                <p>Les chansons et les sons rythment la préparation, mêlant musique et gestes. Un spectacle plein de douceur et d’énergie, où chaque note réchauffe le cœur et où la magie résonne dans chaque petit bruit... jusque dans le rire des lutins.</p>
+                <p class="show_note">Ce spectacle est également accessible à un public de malentendants grâce à l’utilisation de la Langue des Signes Française pour la narration.</p>
+            </div>
+        </section>
+        <section class="show_teaser" id="teaser">
+            <p class="show_teaser_caption">Teaser - Noël au rythme des lutins - Plumes de sons</p>
+            <div class="show_teaser_media">
                 <video src="video/TEASERnrl.mp4" controls preload="none" playsinline poster="video/TEASERnrl-poster.jpg" width="480" height="600" class="video" aria-label="Teaser du spectacle Noël au rythme des lutins"></video>
             </div>
+            <a class="show_btn show_btn--ghost" href="https://www.youtube.com/channel/UCKi2OFA6XDp8v2x4EJI0Kvg" target="_blank" rel="noopener">Voir plus de vidéos</a>
+        </section>
+        <section class="show_cta">
+            <span class="show_rings" aria-hidden="true"></span>
+            <a class="show_btn show_btn--ghost" href="programmer.html">Programmer un spectacle</a>
         </section>
     </main>
     <footer>
