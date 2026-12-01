@@ -22,6 +22,29 @@
 
     --shadow: rgba(43, 36, 26, 0.14);
     --shadow-strong: rgba(43, 36, 26, 0.22);
+
+    /* Curseur « anneau sonore » (images/curseurs/, couleurs recopiées des
+       jetons ci-dessus) ; flèche et main du système en secours. Variante
+       gardée en réserve : curseurs/plume.svg (point actif : 3 3). */
+    --cursor: url('images/curseurs/anneau.svg') 16 16, auto;
+    --cursor-link: url('images/curseurs/anneau-lien.svg') 16 16, pointer;
+}
+
+html {
+    cursor: var(--cursor);
+}
+
+a,
+button,
+summary,
+select,
+label[for] {
+    cursor: var(--cursor-link);
+}
+
+input,
+textarea {
+    cursor: auto;
 }
 
 * {
@@ -191,7 +214,7 @@ a {
 
 img:hover {
     transition: all 0.3s ease;
-    cursor: pointer;
+    cursor: var(--cursor-link);
     opacity: 0.8;
 }
 
@@ -214,7 +237,7 @@ button {
 
 button:hover {
     transition: all 0.3s ease;
-    cursor: pointer;
+    cursor: var(--cursor-link);
     transform: translateY(-2px);
     box-shadow: 0 6px 14px var(--shadow-strong);
 }

@@ -1,12 +1,36 @@
+/* Le fond animé (canvas fixe, z-index -1) se voit à travers <main> :
+   le fond crème passe donc de <main> au <body>. */
+body {
+    background-color: var(--bone);
+}
+
+main {
+    background-color: transparent;
+}
+
 .section_accueil {
-    background-image: url('images/baniere_site3.webp');
-    background-size: cover;
     max-width: 100%;
     height: 90vh;
 }
 
 .section_accueil {
     position: relative;
+}
+
+/* Image du héros : repli sans 3D, effacée en fondu quand le fond animé est prêt. */
+.section_accueil::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url('images/baniere_site3.webp');
+    background-size: cover;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 1.4s ease;
+}
+
+.fond-3d .section_accueil::after {
+    opacity: 0;
 }
 
 .section_accueil::before {
@@ -18,15 +42,18 @@
     z-index: 1;
 }
 
-/* Fond animé three.js (js/hero-scene.js) : fondu par-dessus l'image de fond,
-   qui reste visible si WebGL est absent ou si le mouvement est réduit. */
+/* Fond animé three.js (js/hero-scene.js) : fixé à la fenêtre, derrière toute
+   la page. Invisible si WebGL est absent ou si le mouvement est réduit. */
 .hero_canvas {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
     display: block;
     width: 100%;
-    height: 100%;
+    height: 100vh;
+    height: 100lvh;
+    pointer-events: none;
     opacity: 0;
     transition: opacity 1.4s ease;
 }
@@ -65,7 +92,7 @@
 
 .btn-video_link:hover {
     transition: all 0.3s ease;
-    cursor: pointer;
+    cursor: var(--cursor-link);
     color: var(--ink);
     box-shadow: 0 6px 14px var(--shadow-strong);
     transform: translateY(-2px);
@@ -273,6 +300,11 @@
     background-color: var(--bone-deep);
 }
 
+/* Avec le fond animé : bande voilée plutôt que pleine, les objets 3D passent derrière. */
+.fond-3d .section_actualite {
+    background-color: color-mix(in srgb, var(--bone-deep) 70%, transparent);
+}
+
 .section_actualite .display_p_text {
     align-items: center;
     text-align: center;
@@ -407,7 +439,7 @@
 }
 
 .c3d_stage.over-card {
-    cursor: pointer;
+    cursor: var(--cursor-link);
 }
 
 .c3d_stage:focus-visible {
@@ -450,7 +482,7 @@
 
 .c3d_controls .c3d_btn:disabled {
     opacity: 0.35;
-    cursor: default;
+    cursor: var(--cursor);
     transform: none;
     box-shadow: none;
 }

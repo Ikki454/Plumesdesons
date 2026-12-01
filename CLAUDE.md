@@ -30,11 +30,14 @@ Chaplin) qui crée des spectacles musicaux et sensoriels pour le très jeune pub
 | `oemm.html` / `oemm.css` | Page du spectacle "Où est ma main" |
 | `programmer.html` / `programmer.css` | Page « Programmer un spectacle » pour les RPE, structures petite enfance, écoles. Texte à compléter avec Nathalie & Nathalie (durée, jauge, technique, zone, tarifs : voir le commentaire en tête de `<main>`). |
 | `js/enhance3d.js` | Chargeur de la 3D : teste WebGL, puis importe `hero-scene.js` (sauf mouvement réduit) et `carousel3d.js` |
-| `js/hero-scene.js` | Fond animé three.js du héros (plumes qui tombent, anneaux sonores, duvet ; le pointeur et le clic les font réagir) |
+| `js/hero-scene.js` | Fond animé three.js de l'accueil, **fixé à la fenêtre derrière toute la page** (canvas `.hero_canvas` en tête de `<body>`, `z-index: -1`) : plumes 3D, notes et clefs de sol qui flottent et rebondissent sur les bords de la fenêtre (sous l'en-tête), anneaux sonores, duvet ; le pointeur les pousse partout, le clic seulement sur le fond nu (pas sur un texte, une image, une carte, un lien, un bouton ni la scène d'un carrousel ; une bande voilée compte comme fond). Prêt : classe `fond-3d` sur `<html>`, qui efface l'image du héros et voile la bande « Actualité ». Sans le fichier des modèles : plumes dessinées de `feather.js`, sans notes |
+| `js/models.js` | Lecteur minimal du GLB des modèles (sans GLTFLoader), matcap tiré des jetons, couleurs du vexille |
+| `models/duvet-sonore-v1.glb` | Modèles 3D (~125 Ko) : `plume_rachis`, `plume_vexille`, `croche`, `croches_liees`, `clef_sol`. Forme seule, coordonnées compressées (KHR_mesh_quantization), cache long : changer le numéro de version à chaque export |
+| `tools/blender/modeles-duvet-sonore.py` | Script Blender (5.2) qui génère ces modèles par code et écrit le GLB ; commande en tête du fichier |
 | `js/carousel3d.js` | Carrousels 3D des sections « Nous découvrir », « Nos représentations musicales » et « Représentations à venir » |
 | `js/feather.js` | Plume procédurale, couleurs de marque lues dans `:root`, aléa reproductible |
-| `js/three.js` | Seul point d'import de three.js (`vendor/three/three-0.187.0.min.js`) |
-| `vercel.json` | En-têtes de sécurité (CSP stricte, nosniff, etc.), redirection `/index.html` → `/`, cache long de `vendor/` |
+| `js/three.js` | Seul point d'import de three.js (`vendor/three/three-0.187.0-2.min.js`, reconstruit avec le rolldown du Studio) |
+| `vercel.json` | En-têtes de sécurité (CSP stricte, nosniff, etc.), redirection `/index.html` → `/`, cache long de `vendor/` et `models/` |
 | `.vercelignore` | Fichiers du dépôt non servis par le site (docs, `studio/`, `tools/`…) |
 | `robots.txt` / `sitemap.xml` | SEO : ajouter toute nouvelle page publique au sitemap |
 | `tools/serve.py` | Serveur local avec les en-têtes de `vercel.json` (CSP) et sans cache : `python tools/serve.py` |
@@ -42,6 +45,7 @@ Chaplin) qui crée des spectacles musicaux et sensoriels pour le très jeune pub
 | `data.json` | Contenu d'origine (créations, événements) — sert de filet de secours à `script.js`, plus la source de vérité une fois Sanity branché. Ne contient plus d'identifiants. |
 | `studio/` | Sanity Studio (schémas `creation` et `event`) — l'espace d'édition du contenu, déployé sur `plumesdesons.sanity.studio` |
 | `PROPOSITION-STOCKAGE-DONNEES.md` | Comparatif des options de stockage envisagées et pourquoi Sanity a été choisi |
+| `images/curseurs/` | Curseur du site, toutes pages (`--cursor` / `--cursor-link` dans `:root` de `styles.css`) : `anneau.svg` (choisi), `anneau-lien.svg` (liens, boutons, cartes), `plume.svg` (plume d'écriture, **gardée en réserve**, non utilisée, point actif 3 3). Couleurs recopiées des jetons (un SVG de curseur ne lit pas le CSS) |
 | `images/`, `video/` | Médias du site (compressés en novembre 2026 ; `og-*.jpg` = images de partage 1200×630, `video/*-poster.jpg` = aperçus des teasers) |
 
 `login.html`, `login.js` et `migrate-to-sanity.mjs` ont été supprimés du
@@ -99,7 +103,13 @@ couleur hors de cette palette sans raison de marque.
   `-href`. Si `script.js` remplace des diapositives, il envoie `c3d:update`.
 - `prefers-reduced-motion` : pas de fond animé, carrousels sans animation
   continue. Les scènes se mettent en pause hors écran et onglet masqué.
+- Fond fixe de l'accueil : `<main>` est transparent (le crème est sur
+  `<body>`). Une section à fond plein masque l'animation : préférer un
+  fond voilé sous `.fond-3d` (voir `.section_actualite` dans `index.css`).
 - Couleurs : toujours lues dans les jetons `:root` (jamais codées en dur).
+  Les modèles 3D n'ont pas de couleur : le site les teinte (matcap +
+  jetons). Pour modifier une forme : éditer le script Blender, réexporter
+  sous un nouveau nom (`-v2`…), changer le chemin dans `js/models.js`.
 
 ## Sécurité et en-têtes
 

@@ -15,7 +15,8 @@ const saveData = Boolean(navigator.connection && navigator.connection.saveData);
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (webglAvailable() && !saveData) {
-    // Fond du héros : décoratif, donc absent si l'utilisateur limite les animations.
+    // Fond animé de la page (fixé à la fenêtre) : décoratif, donc absent si
+    // l'utilisateur limite les animations.
     if (!reduceMotion && document.querySelector('.hero_canvas')) {
         import('./hero-scene.js')
             .then((m) => m.initHero())

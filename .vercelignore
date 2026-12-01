@@ -8,3 +8,4 @@ tools
 .claude
 vendor/three/entry.js
 vendor/three/README.md
+vendor/three/rolldown.config.mjs

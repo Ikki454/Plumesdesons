@@ -69,6 +69,9 @@
     </script>
 </head>
 <body>
+    <!-- Fond animé three.js (js/hero-scene.js), fixé à la fenêtre derrière toute la page.
+         Sans WebGL ou en mouvement réduit, il reste invisible et l'image du héros s'affiche. -->
+    <canvas class="hero_canvas" aria-hidden="true"></canvas>
     <header>
         <div class="header_content">
             <div>
@@ -87,8 +90,6 @@
     </header>
     <main>
         <section class="section_accueil" id="bio">
-            <!-- Fond animé three.js (js/hero-scene.js) ; l'image de fond CSS reste en repli. -->
-            <canvas class="hero_canvas" aria-hidden="true"></canvas>
             <div class="section_title">
                 <h1>Plumes de Sons</h1>
                 <div>
